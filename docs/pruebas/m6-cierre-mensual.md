@@ -29,7 +29,10 @@ durante el mes.
 | 4. Saldo al mes siguiente | Panel → diciembre: la tarjeta *Carry-forward* con lo que pasa de noviembre |
 | 5. Reporte | Panel → descargar el PDF de noviembre |
 
-Se hace después del 30/11, cuando el mes ya cerró: entre el 01 y el 03/12.
+**Cuándo:** el 29/11/2026, con noviembre hasta ese día. La entrega pasó al
+30/11 (`docs/decisiones/README.md`), así que no se puede esperar a que cierre
+el mes. Falta un día de noviembre: el cierre se hace sobre los movimientos
+capturados hasta el 29/11, y el resultado lo dice.
 
 ## Resultado
 
