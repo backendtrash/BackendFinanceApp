@@ -84,3 +84,35 @@ sus resultados completos.
 | Caso | Resultado esperado (Evidencia 2) | Resultado obtenido | Estado |
 |---|---|---|---|
 | CP-11 | 200 movimientos en 12 meses: comparación anual en menos de 500 ms y totales correctos | Fail: 193 gastos en doce meses; comparación anual: media 677 ms, p90 802 ms en 20 llamadas (la red sola, 160 ms); total del mes $4,017.00 igual a la suma de las filas | ❌ Falla |
+
+## Corrida del 28/11, después de corregir el defecto 37
+
+Los diez casos por la API, otra vez contra producción, a las 15:30 (hora de
+Juárez), con la corrección del defecto 37 desplegada (PR #44, consultas en
+paralelo). Salida de `scripts/casos_prueba.py`, sin editar:
+
+| Caso | Resultado esperado (Evidencia 2) | Resultado obtenido | Estado |
+|---|---|---|---|
+| CP-02 | Sin sesión, la ruta de gastos redirige al acceso y la API responde 401 | la API responde 401 sin sesión (la redirección de la pantalla es manual) | ✅ Pasa |
+| CP-03 | Gasto de 100 dólares: se guarda el monto original y su equivalente en pesos | monto original US$100.00 y equivalente $1962.71 MXN al tipo de cambio 19.627085 (actualizado 2026-11-28) | ✅ Pasa |
+| CP-04 | Gasto negativo: 422 con un mensaje que identifica el campo | 422 y el detalle señala el campo `body.amount` | ✅ Pasa |
+| CP-05 | A pide por id un gasto de B: responde como si no existiera | la cuenta A pide un gasto de B por su id: 404, sin ningún dato de B | ✅ Pasa |
+| CP-06 | Borrar una categoría con gastos: se impide y se explica | 409: "{'message': 'This category still has movements. Reassign or delete them before removing th" | ✅ Pasa |
+| CP-07 | Presupuesto de $5,000 al 80%, gastos por $4,100: alerta en el historial | gastos por $4,100 de $5,000: alerta registrada en el historial al 82.0% | ✅ Pasa |
+| CP-08 y CP-09 | La regla genera su movimiento y avanza un mes; repetir no genera otro | CP-08: 1 movimiento y siguiente cargo el 2026-12-28. CP-09: la segunda corrida no generó ninguno | ✅ Pasa |
+| CP-10 | Usuario sin movimientos: las gráficas responden vacías, sin error | cuenta sin movimientos (B): las 8 consultas de analítica responden 200 con totales en cero | ✅ Pasa |
+| CP-11 | 200 movimientos en 12 meses: comparación anual en menos de 500 ms y totales correctos | 193 gastos en doce meses; comparación anual: media 409 ms, p90 529 ms en 20 llamadas (la red sola, 151 ms); total del mes $4,017.00 igual a la suma de las filas | ✅ Pasa |
+| CP-13 | Con el token vencido, se renueva de forma transparente | la API entrega un token nuevo con el de renovación y lo acepta (la parte del formulario es manual) | ✅ Pasa |
+
+**CP-11 pasa:** media de 409 ms en 20 llamadas, contra 515 ms el 22/11, y los
+totales siguen siendo correctos. El p90 (529 ms) queda arriba de 500 ms: una
+de cada diez llamadas sigue tardando más. La red sola desde Juárez son 151 ms.
+
+**Resumen al 28/11: los 14 casos pasan.**
+
+| | Corridos | Pasan | Fallan |
+|---|---|---|---|
+| Por la API (28/11) | 10 | 10 | — |
+| En el navegador (22/11) | 5 | 5 | — |
+| A mano (14 y 22/11) | 3 | 3 | — |
+

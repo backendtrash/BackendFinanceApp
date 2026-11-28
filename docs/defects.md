@@ -38,10 +38,10 @@
 | 34 | El responsable del aviso (Studio JJPT) y el de la Evidencia (Studio A) no se explicaban | Baja | Revisión de la Actividad 2 | 13/11/2026 | Corregido (documentado) | e311e4a |
 | 35 | Front: el inicio de sesión mostraba una reseña inventada | Baja | Revisión de la Actividad 2 | 13/11/2026 | Corregido | front 2f94123 |
 | 36 | Producción solo tenía MXN: no se podía registrar un movimiento en otra divisa | Media | 13/11/2026 | 22/11/2026 | Corregido | ee9821c |
-| 37 | La comparación anual y el panel tardan más de 500 ms en el servidor (CP-11, RNF-03) | Media | 22/11/2026 | | Abierto | |
+| 37 | La comparación anual y el panel tardan más de 500 ms en el servidor (CP-11, RNF-03) | Media | 22/11/2026 | 28/11/2026 | Corregido (CP-11 pasa; queda el costo por consulta) | a93d285 · d426870 |
 | 38 | Front: borrar una categoría en uso no dice por qué no se puede (CP-06) | Baja | 22/11/2026 | 22/11/2026 | Corregido | front 4814ea7 |
 | 39 | En producción no había categorías predefinidas (RF04) | Media | 22/11/2026 | 22/11/2026 | Corregido | d5afde9 |
-| 40 | Front: no hay tutorial de uso dentro de la aplicación (aceptación) | Baja | 25–26/11/2026 | | Abierto (front PR #14) | |
+| 40 | Front: no hay tutorial de uso dentro de la aplicación (aceptación) | Baja | 25–26/11/2026 | 28/11/2026 | Corregido | front 302a76d |
 
 Commits marked *front* are in
 [`backendtrash/FrontendFinanceApp-`](https://github.com/backendtrash/FrontendFinanceApp-);
@@ -692,7 +692,8 @@ RF04 is verified again.
 
 ### 37. The yearly comparison and the Dashboard take over 500 ms on the server
 
-**Severity:** medium · **Found:** 22/11, running CP-11 · **Status:** open
+**Severity:** medium · **Found:** 22/11, running CP-11 · **Fixed:** 28/11,
+commits `a93d285` (PR #38) and `d426870` (PR #44); CP-11 passes at 15:30
 
 CP-11 asks for the yearly comparison, on an account with 200 movements over
 twelve months, in under 500 ms; RNF-03 asks the same of the most used
@@ -755,13 +756,40 @@ the fixed cost per request and the cost per query can be measured
 separately. While testing, the pool turned out to close if any client was
 used in a `with` block; that is fixed in the same PR.
 
+**28/11, 15:20, after the deploy — CP-11 passes.** 30 calls each, from Juárez:
+
+| Endpoint | Total, mean | Total, p90 | Server, mean | Database, summed (queries) |
+|---|---|---|---|---|
+| `/health` | 172 ms | 223 ms | 1 ms | — |
+| `/currencies/` | 373 ms | 486 ms | 186 ms | 173 ms (1) |
+| `/expenses/` | 423 ms | 546 ms | 266 ms | 249 ms (2) |
+| `/analytics/year-over-year` | 363 ms | 477 ms | 179 ms | 560 ms (4) |
+| `/analytics/dashboard` | 469 ms | 604 ms | 279 ms | 615 ms (5) |
+
+The yearly comparison went from 406 to 179 ms on the server: its four
+queries wait about 560 ms in total, but at the same time. The formal run of
+CP-11 at 15:30 (`docs/pruebas/casos-funcionales.md`): **mean 409 ms**, p90
+529 ms over 20 calls, totals correct. It passes; RNF-03 asks for the mean,
+and every endpoint above is under 500 ms on the mean.
+
+**What is left, not hidden:**
+- One query still costs about 140 to 170 ms between Railway and Supabase.
+  Building the client is not it (7 to 8 ms); the time is the round trip
+  itself. With the server already in US East, the cause was not found.
+- The p90s of the Dashboard (604 ms) and of the yearly comparison in the
+  formal run (529 ms) are over 500 ms: about one call in ten is slower.
+
+Closed because CP-11 and RNF-03 are met; the per-query cost stays in the
+known issues of `docs/arquitectura-operacion.md`.
+
 ---
 
 ### 40. There is no usage guide inside the app
 
 **Severity:** low · **Repo:** frontend · **Found:** 25 or 26/11, in the
 acceptance sessions (4.3) · **Logged:** 28/11, the day the survey results
-arrived · **Status:** open, fix in review (front PR #14)
+arrived · **Fixed:** 28/11, commit `302a76d` (front PR #14); the link is in
+production the same day
 
 One of the five participants rated the platform 3.9 out of 5 instead of 5
 "porque faltaba un tutorial de uso". The user manual exists
