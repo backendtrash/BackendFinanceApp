@@ -27,16 +27,17 @@ o a mano con correo y teléfono reales.
 | CP-08 | Recurrentes (RF07) | La regla genera su movimiento y avanza un mes | 1 movimiento; siguiente cargo un mes después | ✅ |
 | CP-09 | Recurrentes (RF07) | Repetir la tarea no genera otro | Ninguno nuevo | ✅ |
 | CP-10 | Analítica sin datos (RF10) | Gráficas vacías con su mensaje, sin error | Mensajes de vacío; 8 consultas en 200 | ✅ |
-| CP-11 | Analítica con volumen (RF10, RNF-03) | 200 movimientos: comparación anual en menos de 500 ms, totales correctos | Totales correctos; 515–677 ms de media | ❌ Defecto 37 |
+| CP-11 | Analítica con volumen (RF10, RNF-03) | 200 movimientos: comparación anual en menos de 500 ms, totales correctos | Totales correctos; 409 ms de media (28/11, tras corregir el defecto 37; el 22/11 fallaba con 515–677 ms) | ✅ |
 | CP-12 | Reporte PDF (RF12) | El PDF muestra los mismos totales que el Panel | Iguales en todas sus cifras | ✅ |
 | CP-13 | Renovación de sesión (RNF-02) | Con el token vencido, el formulario se envía sin perder datos | Renovado en silencio; guardado con lo escrito | ✅ |
 | CP-14 | Móvil (RNF-06) | Las once pantallas en un teléfono real, sin desbordamiento | iPhone: legibles, ninguna se desplaza de lado | ✅ |
 
-**Resultado: 13 de 14 pasan.** CP-11 falla por tiempo; su corrección está en
-la sección 4.
+**Resultado: 14 de 14 pasan.** CP-11 falló el 22/11 por tiempo (defecto 37)
+y pasa desde el 28/11; los diez casos por la API se repitieron ese día y
+pasan todos.
 
-Además de los catorce casos, la suite automática corre en cada cambio: 372
-pruebas, incluidas desde el 28/11 las de CP-03, CP-04 y CP-07.
+Además de los catorce casos, la suite automática corre en cada cambio: 383
+pruebas al 28/11, incluidas las de CP-03, CP-04 y CP-07.
 
 ## 2. Pruebas de aislamiento (paquete 4.2)
 
@@ -82,18 +83,18 @@ resultados entregados; no se reportan.
 | # | Defecto | Severidad | Estado |
 |---|---|---|---|
 | 36 | Producción solo tenía MXN; no se podía registrar en otra divisa | Media | Corregido (22/11) |
-| 37 | La comparación anual y el panel tardaban más de 500 ms en el servidor | Media | Abierto. Pool de conexiones integrado (PR #38): de 610 a 406 ms en el servidor, todavía 631 ms desde fuera. Consultas en paralelo en revisión (PR #44) |
+| 37 | La comparación anual y el panel tardaban más de 500 ms en el servidor | Media | Corregido (28/11): un pool de conexiones (PR #38) y las consultas en paralelo (PR #44). CP-11 a 409 ms de media; queda un costo de ~150 ms por consulta, documentado |
 | 38 | Borrar una categoría en uso no decía por qué | Baja | Corregido (22/11) |
 | 39 | En producción no había categorías predefinidas | Media | Corregido (22/11) |
-| 40 | No había tutorial de uso dentro de la aplicación (aceptación) | Baja | Enlace al manual en revisión (front PR #14) |
+| 40 | No había tutorial de uso dentro de la aplicación (aceptación) | Baja | Corregido (28/11): enlace al manual en la barra lateral |
 
-**Defectos de severidad alta abiertos: 0.**
+**Defectos abiertos: 0**, de ninguna severidad.
 
 ## 5. Conclusión para H5
 
 | Condición de H5 | Estado |
 |---|---|
 | Todos los casos de prueba ejecutados | ✅ 14 de 14 |
-| Sin defectos críticos abiertos | ✅ 0 altos; abiertos 1 medio (37) y 1 bajo (40), ambos en corrección |
+| Sin defectos críticos abiertos | ✅ Ninguno abierto (37 y 40 corregidos el 28/11) |
 | Aislamiento verificado | ✅ 36 de 36 y las once pantallas |
 | Satisfacción de 4.0 o más | ✅ 4.78 de 5, cinco participantes |

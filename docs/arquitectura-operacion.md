@@ -162,7 +162,7 @@ producción. Si difieren, falla y deja la diferencia como artefacto.
 |---|---|
 | ¿La API está arriba? | `GET /health` |
 | ¿Las tareas programadas corren? | `GET /scheduler` |
-| Tiempo de cada respuesta dentro del servidor | Encabezado `Server-Timing: app;dur=<ms>` |
+| Tiempo de cada respuesta dentro del servidor | Encabezado `Server-Timing`: `app` (total en el servidor), `client` (crear el cliente del usuario) y `db` (espera a la base, con el número de consultas) |
 | Disponibilidad (M5) | `uptime.yml` cada 5 minutos; porcentaje con `python scripts/disponibilidad.py` |
 | Registros de la API | Railway → servicio → Deployments → Logs |
 
@@ -195,6 +195,15 @@ haya visto alguien fuera de Studio A, y actualizar los secretos de GitHub.
 
 ## 6. Problemas conocidos
 
-Vivos en `docs/defects.md`. Al 28/11 el único abierto es el **37**: la
-comparación anual y el panel tardaban más de 500 ms. Su corrección está en el
-PR #38.
+Vivos en `docs/defects.md`. Al 28/11 no hay ninguno abierto. Lo que queda
+sabido, sin ser defecto:
+
+- **Cada consulta a la base cuesta unos 150 ms** entre Railway y Supabase,
+  aunque los dos están en US East. Las consultas de un mismo endpoint ya van
+  en paralelo (defecto 37), así que la comparación anual tarda unos 400 ms
+  desde Juárez. Pero una de cada diez llamadas al Panel pasa de 500 ms. Para
+  investigarlo, `Server-Timing` separa el tiempo de la base (`db`) del resto.
+- **El correo de confirmación** usa la plantilla genérica de Supabase, sin el
+  nombre de BackendFinance (Supabase → Authentication → Email Templates).
+- **El manual de usuario** se abre en GitHub desde "Help · user guide"; no hay
+  recorrido guiado dentro de la aplicación (defecto 40).
