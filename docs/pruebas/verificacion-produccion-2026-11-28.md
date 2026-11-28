@@ -24,5 +24,5 @@ El respaldo y la verificación del esquema corren cada semana. La corrida del
 | Qué | Por qué falta |
 |---|---|
 | Revisión desde un teléfono con datos móviles, fuera de la red de desarrollo | Se hace a mano, con captura y hora |
-| Frontend en el dominio propio, con candado | El dominio está pagado ($200), pero falta apuntarlo a Vercel. Aún no hay nombre de dominio que revisar |
+| Frontend en el dominio propio, con candado | El dominio todavía no se compra: se compra el lunes 30/11; después se apunta a Vercel y se revisa el certificado |
 | Disponibilidad (M5) | `uptime.yml` está activo desde el 28/11, pero GitHub solo lo había corrido una vez a las 15:20, no cada 5 minutos. Ver `docs/kpis.md` en el corte del 29/11 |
