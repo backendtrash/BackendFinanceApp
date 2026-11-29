@@ -15,6 +15,7 @@ suite completa ese día, con los números que salen de esa corrida.
 | 08/11/2026 (medido el 13/11) | 135 | 111.6 | 135 | 0.83 | 10 de 12 | 83.3% | 0 | 100% |
 | 14/11/2026 (H4, medido el 22/11) | 150 | 123.6 | 150 | 0.82 | 11 de 12 | 91.7% | 0 | 100% |
 | 22/11/2026 | 165 | 151 | 165 | 0.92 | 12 de 12 | 100% | 0 | 100% |
+| 29/11/2026 | 180 | 182 | *por registrar* | 1.01 | 12 de 12 | 100% | 0 | 100% (H1 a H4) |
 
 ### Contra las metas
 
@@ -166,3 +167,52 @@ pruebas_navegador.py (frontend)      ->  5 de 5 pasan tras corregir el defecto 3
   corrección pertenece a 4.4); 4.2 es el aislamiento verificado. La parte "en
   el navegador" de 4.2 la hizo un navegador real manejado por un script,
   con una captura por pantalla y cuenta, no una persona.
+
+## Corte del 29/11/2026
+
+Medido el 29/11 por la mañana, después de correr la suite (abajo), sobre lo
+que había en `main` y en producción. Es antes de la sesión de H5, H6 y H7
+con el coach, así que ninguna de esas tres compuertas cuenta todavía. Con la
+entrega el 30/11 (`docs/decisiones/README.md`), el 29 y el 30/11 no tienen
+sesión en la línea base, así que el VP se queda en 180.
+
+| Concepto | Horas | Al 29/11 |
+|---|---|---|
+| VG al 22/11 | 151 | |
+| 4.3 Pruebas de aceptación | 5 | Cinco usuarios, promedio 4.78 (`docs/reporte-pruebas.md`) |
+| 4.4 Corrección de defectos | 7 | Bitácora sin defectos abiertos desde el 28/11 (37 y 40 cerrados) |
+| 4.5 Reporte y punto de control H5 | 0 de 2 | El E8 está completo, pero H5 no se ha revisado |
+| 5.1 Configuración de producción | 0 de 4 | Su criterio incluye el dominio y su certificado: se compra el 30/11 |
+| 5.2 Publicación de backend y frontend | 6 | Railway y Vercel en línea; disponibilidad abajo |
+| 5.3 Verificación en línea | 4 | Salud y tareas programadas verificadas el 28/11 (`docs/pruebas/verificacion-produccion-2026-11-28.md`) |
+| 5.4 Punto de control H6 | 0 de 1 | No se ha revisado |
+| 6.1 Documentación técnica | 5 | `docs/arquitectura-operacion.md`, integrada el 28/11 |
+| 6.2 Manual de usuario | 4 | `docs/manual-usuario.md`, integrado el 28/11 |
+| 6.3 Presentación de resultados | 0 de 4 | El video no está grabado |
+| 6.4 Entrega formal y H7 | 0 de 2 | No se ha revisado |
+| **VG** | **182** | IAC = 182 ÷ 180 = **1.01** |
+
+- **El IAC pasa de 1.** El VP de la línea base no incluye la fase 6 antes del
+  01/12, y 6.1 y 6.2 se terminaron el 28/11. Lo que falta (4.5, 5.1, 5.4, 6.3
+  y 6.4) suma 13 h. Al aprobarse H5, H6 y H7, y con el video, se ganan 9 h
+  más; 5.1 espera al dominio.
+- **Horas reales:** por registrar; las sesiones del 24 al 28/11 se anotan en
+  `docs/horas.md` con las horas trabajadas, no con las del plan.
+- **Disponibilidad (M5), parcial:** 16 muestras, todas con la API y el
+  frontend en 200, del 28/11 a las 15:29 al 29/11 a las 11:35 (hora de
+  Juárez): 12 desde la máquina de desarrollo, cada 5 minutos, y 4 corridas
+  de `uptime.yml`. **Hay 19 horas sin medir** (la máquina apagada; GitHub no
+  corre `uptime.yml` cada 5 minutos). En las muestras, 100%; el periodo no
+  alcanza para afirmar el 99% de la meta sobre todo el intervalo.
+
+## Datos de la suite al 29/11/2026
+
+```
+pytest                               ->  383 passed, 2 skipped
+test_frontend_routes.py (frontend)   ->  2 passed
+test_isolation.py contra Railway     ->  36 passed
+casos_prueba.py contra producción    ->  10 de 10 pasan (28/11, 15:30)
+respaldo semanal (backup.yml)        ->  29/11, verde
+verificación del esquema             ->  29/11, verde
+```
+
